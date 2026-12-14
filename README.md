@@ -86,11 +86,9 @@ Runs the full verification suite: syntax checks for every module, exercise/plan 
 
 ## Screenshots
 
-<!-- TODO: add screenshots (home dashboard, active workout, exercise guide, progress charts) -->
-
 | Home | Active Workout | Exercise Guide | Progress |
 |---|---|---|---|
-| _screenshot placeholder_ | _screenshot placeholder_ | _screenshot placeholder_ | _screenshot placeholder_ |
+| ![Home](screenshots/home.png) | ![Active Workout](screenshots/active-workout.png) | ![Exercise Guide](screenshots/exercise-guide.png) | ![Progress](screenshots/progress.png) |
 
 ## Known Limitations
 
