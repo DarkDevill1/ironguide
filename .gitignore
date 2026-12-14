@@ -1,0 +1,18 @@
+# Dependencies (none required at runtime; ignore if installed locally)
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs & temp
+*.log
+tmp/
+.playwright-mcp/
+
+# Local backups / exports (personal workout data — never commit)
+ironguide-backup-*.json
+ironguide-workouts-*.csv

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" id="theme-color-meta" />
+  <meta name="description" content="IronGuide — Offline-first gym tracker PWA with 300+ guided exercises, rest timer, routines, charts, PRs, and beginner mode." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IronGuide" />
+  <title>IronGuide — Gym Tracker</title>
+  <script>
+    // Restore saved theme/language before first paint (settings live in IndexedDB,
+    // which is async; store.js/i18n.js mirror these two values to localStorage).
+    try {
+      var savedTheme = localStorage.getItem('ironguide_theme') || 'dark';
+      var resolvedTheme =
+        savedTheme === 'system'
+          ? window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+          : savedTheme;
+      document.documentElement.setAttribute('data-theme', resolvedTheme);
+      var savedLang = localStorage.getItem('ironguide_lang');
+      if (savedLang === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+      }
+    } catch (e) {
+      /* localStorage unavailable — defaults apply */
+    }
+  </script>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/views.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="app-header" class="app-header" role="banner"></header>
+    <main id="main-content" class="app-main" tabindex="-1" aria-busy="true">
+      <div class="app-loading" role="status" aria-label="Loading IronGuide">
+        <img src="./assets/icon.svg" alt="" width="56" height="56" />
+        <div class="app-loading-spinner" aria-hidden="true"></div>
+        <p>Loading IronGuide…</p>
+      </div>
+    </main>
+    <div id="rest-timer-root" class="rest-timer-root"></div>
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation"></nav>
+  </div>
+  <div id="modal-root" class="modal-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:2rem;text-align:center;color:#e2e8f0;background:#0b1120;min-height:100vh;">
+      <h1>IronGuide requires JavaScript</h1>
+      <p>Please enable JavaScript to use this offline-first workout tracker.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

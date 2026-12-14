@@ -1,0 +1,14 @@
+{
+  "name": "ironguide",
+  "version": "1.7.0",
+  "description": "IronGuide — offline-first gym tracker PWA with 347 guided exercises, rest timer, routines, charts, PRs, and beginner mode. Vanilla HTML/CSS/JS, zero dependencies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
