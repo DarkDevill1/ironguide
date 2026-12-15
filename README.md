@@ -86,9 +86,23 @@ Runs the full verification suite: syntax checks for every module, exercise/plan 
 
 ## Screenshots
 
-| Home | Active Workout | Exercise Guide | Progress |
-|---|---|---|---|
-| ![Home](screenshots/home.png) | ![Active Workout](screenshots/active-workout.png) | ![Exercise Guide](screenshots/exercise-guide.png) | ![Progress](screenshots/progress.png) |
+Real screens from the app on a phone-sized viewport, with a few weeks of sample training history.
+
+**Home** — this week's progress, streak, PR count, and the curated plans.
+
+![IronGuide home screen](screenshots/home.png)
+
+**Active Workout** — set-by-set logging with previous-session numbers, PR badges, rest timer, and the double-progression suggestion.
+
+![IronGuide active workout screen](screenshots/active-workout.png)
+
+**Exercise Guide** — one of the 347 exercises: step-by-step form, first-time tip, and common mistakes.
+
+![IronGuide exercise guide](screenshots/exercise-guide.png)
+
+**Progress** — this week vs last week, weekly training chart, and per-exercise progression.
+
+![IronGuide progress screen](screenshots/progress.png)
 
 ## Known Limitations
 
