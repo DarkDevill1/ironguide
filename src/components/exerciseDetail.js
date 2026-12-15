@@ -21,7 +21,7 @@ import {
 import { openModal, confirmDialog } from './modal.js';
 import { renderLineChartSVG } from './charts.js';
 import { icon } from './icons.js';
-import { t, localizeMuscle } from '../services/i18n.js';
+import { t, localizeMuscle, localizeExerciseName, localizeEquipment, exerciseVideoUrl } from '../services/i18n.js';
 import { escapeHtml, showToast } from './toast.js';
 import { openCustomExerciseModal } from './customExerciseModal.js';
 
@@ -56,7 +56,7 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
       <div class="stack-sm" style="margin-bottom:14px;">
         <div class="row-wrap">
           <span class="badge badge-secondary">${escapeHtml(t(`cat_${ex.category}`) || cat?.label || ex.category)}</span>
-          <span class="badge">${escapeHtml(ex.equipment || 'Bodyweight')}</span>
+          <span class="badge">${escapeHtml(localizeEquipment(ex.equipment || 'Bodyweight'))}</span>
           <span class="badge ${ex.difficulty === 'beginner' ? 'badge-success' : ex.difficulty === 'intermediate' ? 'badge-warning' : 'badge-danger'}">${escapeHtml(t(`diff_${ex.difficulty}`) || diff.label)}</span>
           ${ex.isCustom ? `<span class="badge badge-gold">${t('customBtn')}</span>` : ''}
           <span class="badge mono">${icon('clock', { size: 12 })} ${formatDuration(store.getExerciseRestSeconds(ex.id))}</span>
@@ -112,13 +112,13 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
                   (alt) => `
                   <div class="ex-list-item" style="padding:10px 12px;">
                     <button type="button" class="grow" style="text-align:start;" data-open-alt="${escapeHtml(alt.id)}">
-                      <div class="ex-list-name" style="font-size:0.88rem;">${escapeHtml(alt.name)}</div>
-                      <div class="ex-list-meta">${escapeHtml(alt.equipment)} · ${escapeHtml(t(`diff_${alt.difficulty}`) || DIFFICULTY_MAP[alt.difficulty]?.label || alt.difficulty)}</div>
+                      <div class="ex-list-name" style="font-size:0.88rem;">${escapeHtml(localizeExerciseName(alt))}</div>
+                      <div class="ex-list-meta">${escapeHtml(localizeEquipment(alt.equipment))} · ${escapeHtml(t(`diff_${alt.difficulty}`) || DIFFICULTY_MAP[alt.difficulty]?.label || alt.difficulty)}</div>
                     </button>
                     ${
                       onSwap
                         ? `<button type="button" class="btn btn-xs btn-soft" data-swap-alt="${escapeHtml(alt.id)}">${icon('swap', { size: 14 })} ${t('swapBtn')}</button>`
-                        : `<button type="button" class="icon-btn" data-open-alt="${escapeHtml(alt.id)}" aria-label="Inspect ${escapeHtml(alt.name)}">${icon('chevronRight', { size: 16, className: 'icon-dir' })}</button>`
+                        : `<button type="button" class="icon-btn" data-open-alt="${escapeHtml(alt.id)}" aria-label="Inspect ${escapeHtml(localizeExerciseName(alt))}">${icon('chevronRight', { size: 16, className: 'icon-dir' })}</button>`
                     }
                   </div>`
                 )
@@ -130,6 +130,8 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
       return `
         ${headerMeta}
         <div class="stack-md">
+          <a class="btn btn-primary btn-block" href="${exerciseVideoUrl(ex)}" target="_blank" rel="noopener noreferrer">${icon('play', { size: 17 })} ${t('watchVideo')}</a>
+          <div class="small muted" style="text-align:center;margin-top:-6px;">${t('watchVideoHint')}</div>
           ${beginnerHtml}
           <div class="stack-sm">
             <div class="field-label">${t('stepByStep')}</div>
@@ -239,7 +241,7 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
   }
 
   openModal({
-    title: ex.name,
+    title: localizeExerciseName(ex),
     bodyHtml: renderBody(),
     footerHtml: footerActions.join(''),
     onMount({ bodyEl, footerEl, close }) {

@@ -32,7 +32,7 @@ import {
 import { restTimer } from '../services/timer.js';
 import { wakeLock } from '../services/wakeLock.js';
 import { buildWorkoutSummaryText } from '../services/backup.js';
-import { t } from '../services/i18n.js';
+import { t, localizeExerciseName } from '../services/i18n.js';
 import { icon } from '../components/icons.js';
 import { openModal, confirmDialog } from '../components/modal.js';
 import { openExerciseDetail } from '../components/exerciseDetail.js';
@@ -407,14 +407,14 @@ export function renderWorkoutView(container, { navigate, editWorkoutId = null })
         const ex = workout.exercises[exIdx];
         if (!ex) return;
         openRestPresetModal({
-          title: `Rest Timer — ${ex.name}`,
+          title: `Rest Timer — ${localizeExerciseName(ex)}`,
           currentSeconds: ex.restSeconds || 90,
           async onSelect(sec) {
             ex.restSeconds = sec;
             await store.updateExercisePref(ex.exerciseId, { restSeconds: sec });
             persist();
             renderAll();
-            showToast(`Rest set to ${formatDuration(sec)} for ${ex.name}`);
+            showToast(`Rest set to ${formatDuration(sec)} for ${localizeExerciseName(ex)}`);
           },
         });
       });
@@ -501,7 +501,7 @@ export function renderWorkoutView(container, { navigate, editWorkoutId = null })
         let nextSet = ex.sets.find((s) => !s.completed);
         const parsedTarget = parseTargetDurationSeconds(ex.targetReps);
         openStopwatchModal({
-          exerciseName: ex.name,
+          exerciseName: localizeExerciseName(ex),
           targetSeconds: parsedTarget,
           onLogSeconds(sec) {
             if (!nextSet) {
@@ -524,11 +524,11 @@ export function renderWorkoutView(container, { navigate, editWorkoutId = null })
             if (!isEditingPast && nextSet.type !== 'warmup' && store.settings.autoStartRest) {
               restTimer.start(ex.restSeconds || store.getExerciseRestSeconds(ex.exerciseId), {
                 exerciseId: ex.exerciseId,
-                exerciseName: ex.name,
+                exerciseName: localizeExerciseName(ex),
               });
             }
             renderAll();
-            showToast(`Logged ${formatDuration(sec)} for ${ex.name}`, { type: 'success' });
+            showToast(`Logged ${formatDuration(sec)} for ${localizeExerciseName(ex)}`, { type: 'success' });
           },
         });
       });
@@ -736,7 +736,7 @@ export function renderWorkoutView(container, { navigate, editWorkoutId = null })
         if (!isEditingPast && set.completed && set.type !== 'warmup' && store.settings.autoStartRest) {
           restTimer.start(ex.restSeconds || store.getExerciseRestSeconds(ex.exerciseId), {
             exerciseId: ex.exerciseId,
-            exerciseName: ex.name,
+            exerciseName: localizeExerciseName(ex),
           });
         }
 
@@ -744,7 +744,7 @@ export function renderWorkoutView(container, { navigate, editWorkoutId = null })
           const updatedPRs = computeWorkoutSetPRBadges(workout, historicalPRs, store.exerciseLookup);
           const setBadges = updatedPRs.get(set.id) || [];
           if (setBadges.length > 0) {
-            showToast(`New ${setBadges.map((p) => p.label).join(' & ')} on ${ex.name}!`, { type: 'success' });
+            showToast(`New ${setBadges.map((p) => p.label).join(' & ')} on ${localizeExerciseName(ex)}!`, { type: 'success' });
           }
         }
 
@@ -935,20 +935,20 @@ function renderExerciseCard(ex, exIdx, prev, prBadgeMap, unit, beginner, isEditi
     : '';
 
   return `
-    <section class="workout-ex-card ${supersetClass}" aria-label="${escapeHtml(ex.name)}">
+    <section class="workout-ex-card ${supersetClass}" aria-label="${escapeHtml(localizeExerciseName(ex))}">
       <div class="row-between">
         <div class="grow" style="min-width:0;">
           <div class="row-wrap" style="gap:6px;">
-            <button type="button" class="ex-card-title-btn" data-ex-guide="${exIdx}">${escapeHtml(ex.name)}</button>
+            <button type="button" class="ex-card-title-btn" data-ex-guide="${exIdx}">${escapeHtml(localizeExerciseName(ex))}</button>
             ${ex.supersetGroup ? `<span class="badge badge-secondary">Superset ${escapeHtml(ex.supersetGroup)}</span>` : ''}
           </div>
           ${formattedTarget ? `<div class="small muted">Target: ${escapeHtml(formattedTarget)}</div>` : ''}
         </div>
         <div class="row" style="gap:4px;">
-          <button type="button" class="btn btn-xs btn-secondary mono" data-ex-rest="${exIdx}" aria-label="Rest timer for ${escapeHtml(ex.name)}: ${formatDuration(ex.restSeconds || 90)}. Tap to change.">
+          <button type="button" class="btn btn-xs btn-secondary mono" data-ex-rest="${exIdx}" aria-label="Rest timer for ${escapeHtml(localizeExerciseName(ex))}: ${formatDuration(ex.restSeconds || 90)}. Tap to change.">
             ${icon('clock', { size: 13 })} ${formatDuration(ex.restSeconds || 90)}
           </button>
-          <button type="button" class="icon-btn" data-ex-menu="${exIdx}" aria-label="Options for ${escapeHtml(ex.name)}">
+          <button type="button" class="icon-btn" data-ex-menu="${exIdx}" aria-label="Options for ${escapeHtml(localizeExerciseName(ex))}">
             ${icon('more', { size: 18 })}
           </button>
         </div>
@@ -957,7 +957,7 @@ function renderExerciseCard(ex, exIdx, prev, prBadgeMap, unit, beginner, isEditi
       ${beginnerCue}
       ${overloadHtml}
 
-      <input type="text" class="input" style="min-height:38px;padding:6px 10px;font-size:0.84rem;margin-top:8px;" placeholder="${t('exerciseNotePlaceholder')}" value="${escapeHtml(ex.note || '')}" data-ex-note="${exIdx}" aria-label="Note for ${escapeHtml(ex.name)}" />
+      <input type="text" class="input" style="min-height:38px;padding:6px 10px;font-size:0.84rem;margin-top:8px;" placeholder="${t('exerciseNotePlaceholder')}" value="${escapeHtml(ex.note || '')}" data-ex-note="${exIdx}" aria-label="Note for ${escapeHtml(localizeExerciseName(ex))}" />
 
       <div class="set-table">
         <div class="set-grid ${gridClass} set-header">
@@ -1094,7 +1094,7 @@ function openExerciseOptionsModal(workout, exIdx, { isEditingPast, onChanged }) 
   const initialReps = Number(firstWorkingWeighted?.reps) || 8;
 
   openModal({
-    title: ex.name,
+    title: localizeExerciseName(ex),
     bodyHtml: `
       <div class="stack-sm">
         <button type="button" class="btn btn-secondary btn-block" data-opt="guide">${icon('info', { size: 16 })} View Form Guide &amp; Alternatives</button>
@@ -1130,7 +1130,7 @@ function openExerciseOptionsModal(workout, exIdx, { isEditingPast, onChanged }) 
       bodyEl.querySelector('[data-opt="warmup"]')?.addEventListener('click', () => {
         close();
         openWarmupCalculatorModal({
-          exerciseName: ex.name,
+          exerciseName: localizeExerciseName(ex),
           initialWeightDisplay,
           initialReps,
           isBarbell,
@@ -1147,7 +1147,7 @@ function openExerciseOptionsModal(workout, exIdx, { isEditingPast, onChanged }) 
             }));
             ex.sets = [...newSets, ...ex.sets];
             onChanged();
-            showToast(`Added ${newSets.length} warm-up sets to ${ex.name}`, { type: 'success' });
+            showToast(`Added ${newSets.length} warm-up sets to ${localizeExerciseName(ex)}`, { type: 'success' });
           },
         });
       });
@@ -1160,7 +1160,7 @@ function openExerciseOptionsModal(workout, exIdx, { isEditingPast, onChanged }) 
       bodyEl.querySelector('[data-opt="replace"]')?.addEventListener('click', () => {
         close();
         openExercisePicker({
-          title: `Replace ${ex.name}`,
+          title: `Replace ${localizeExerciseName(ex)}`,
           multi: false,
           onSelect([newId]) {
             if (!newId) return;
@@ -1225,7 +1225,7 @@ function openExerciseOptionsModal(workout, exIdx, { isEditingPast, onChanged }) 
         workout.exercises.splice(exIdx, 1);
         close();
         onChanged();
-        showToast(`Removed ${ex.name}`);
+        showToast(`Removed ${localizeExerciseName(ex)}`);
       });
     },
   });

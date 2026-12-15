@@ -11,7 +11,7 @@ import { CURATED_PLANS } from '../data/plans.js';
 import { BEGINNER_GLOSSARY, DIFFICULTY_MAP, MUSCLE_MAP } from '../data/taxonomy.js';
 import { getStreakInfo, getWorkoutStats, getWeeklySummary } from '../services/analytics.js';
 import { formatDuration, formatDurationHuman, formatVolume, formatDateShort } from '../services/units.js';
-import { t, localizeMuscle } from '../services/i18n.js';
+import { t, localizeMuscle, localizeExerciseName } from '../services/i18n.js';
 import { icon } from '../components/icons.js';
 import { openModal, confirmDialog } from '../components/modal.js';
 import { escapeHtml, showToast } from '../components/toast.js';
@@ -88,7 +88,7 @@ export function renderHomeView(container, { navigate }) {
     ? store.routines
         .map((rt) => {
           const exNames = (rt.exercises || [])
-            .map((e) => store.getExercise(e.exerciseId)?.name || e.name || e.exerciseId)
+            .map((e) => localizeExerciseName(store.getExercise(e.exerciseId), e.name || e.exerciseId))
             .slice(0, 4);
           const moreCount = Math.max(0, (rt.exercises || []).length - 4);
           const lastDone = store.workouts.find((w) => w.routineId === rt.id);

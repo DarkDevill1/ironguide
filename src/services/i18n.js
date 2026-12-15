@@ -2,6 +2,8 @@
  * Lightweight zero-dependency i18n engine supporting English (LTR) and Arabic (RTL).
  */
 
+import { EXERCISE_NAMES_AR } from '../data/exercises/names_ar.js';
+
 let currentLang = 'en';
 
 const DICT = {
@@ -90,6 +92,8 @@ const DICT = {
     copySummary: 'Copy Summary',
     summaryCopied: 'Workout summary copied to clipboard!',
     formGuideTab: 'Form Guide',
+    watchVideo: 'Watch video',
+    watchVideoHint: 'Opens YouTube — needs internet',
     historyPrsTab: 'History & PRs ({n})',
     stepByStep: 'Step-by-Step Instructions',
     commonMistakes: 'Common Mistakes to Avoid',
@@ -393,6 +397,8 @@ const DICT = {
     copySummary: 'نسخ الملخص',
     summaryCopied: 'تم نسخ ملخص التمرين إلى الحافظة!',
     formGuideTab: 'دليل الأداء',
+    watchVideo: 'شاهد الفيديو',
+    watchVideoHint: 'يفتح يوتيوب — يحتاج إنترنت',
     historyPrsTab: 'السجل والأرقام ({n})',
     stepByStep: 'خطوات الأداء الصحيحة',
     commonMistakes: 'أخطاء شائعة يجب تجنبها',
@@ -696,4 +702,82 @@ const RECOVERY_GROUP_AR = {
 export function localizeRecoveryGroup(groupId, fallbackLabel = '') {
   if (currentLang === 'ar' && RECOVERY_GROUP_AR[groupId]) return RECOVERY_GROUP_AR[groupId];
   return fallbackLabel || groupId;
+}
+
+const EQUIPMENT_AR = {
+  Barbell: 'بار',
+  Dumbbell: 'دمبل',
+  Landmine: 'لاند ماين',
+  Machine: 'جهاز',
+  'Smith Machine': 'جهاز سميث',
+  'Cable Machine': 'كيبل',
+  Bodyweight: 'وزن الجسم',
+  'Dip Bars': 'متوازي',
+  Kettlebell: 'كيتل بيل',
+  'Weight Plate': 'طارة وزن',
+  'Resistance Band': 'حبل مقاومة',
+  'Pull-Up Bar': 'عقلة',
+  'Hyperextension Bench': 'جهاز أسفل الظهر',
+  'EZ-Bar': 'بار إي زد',
+  'Weight Bench': 'بنش',
+  'Wrist Roller': 'رولر الساعد',
+  'Trap Bar': 'تراب بار',
+  'Dumbbell & Band': 'دمبل وحبل مقاومة',
+  'Ab Wheel': 'عجلة البطن',
+  'Stability Ball': 'كرة التوازن',
+  Parallettes: 'متوازي أرضي',
+  'Decline Bench': 'بنش سفلي',
+  "Captain's Chair": 'كرسي الكابتن',
+  'Medicine Ball': 'كرة طبية',
+  'TRX Suspension Trainer': 'حبال تي آر إكس',
+  Treadmill: 'مشاية',
+  'Stationary Bike': 'عجلة ثابتة',
+  'Recumbent Bike': 'عجلة بمسند',
+  'Spin Bike': 'عجلة سبين',
+  'Air Bike': 'عجلة هوائية',
+  Bicycle: 'عجلة',
+  'Rowing Machine': 'جهاز روينج',
+  Elliptical: 'إليبتيكال',
+  'Stair Climber': 'جهاز السلالم',
+  SkiErg: 'سكي إرج',
+  'Jacobs Ladder': 'سلم جاكوبس',
+  'Arc Trainer': 'جهاز آرك',
+  'Jump Rope': 'حبل نط',
+  'Plyo Box': 'بوكس',
+  'Step Platform': 'منصة خطوة',
+  'Prowler Sled': 'زحافة دفع',
+  'Weight Sled': 'زحافة أوزان',
+  'Battle Ropes': 'حبال المعركة',
+  Sandbag: 'كيس رمل',
+  'Swimming Pool': 'حمام سباحة',
+  'Weighted Backpack': 'شنطة بأوزان',
+  Doorway: 'إطار باب',
+  'Exercise Mat': 'سجادة تمرين',
+  Wall: 'حائط',
+  'Foam Roller': 'فوم رولر',
+  'Lacrosse Ball': 'كرة لاكروس',
+};
+
+/**
+ * Display name for an exercise in the current language.
+ * Built-in exercises have full Arabic names (names_ar.js); custom
+ * exercises keep whatever name the user typed.
+ */
+export function localizeExerciseName(ex, fallback = '') {
+  if (!ex) return fallback;
+  const id = ex.id || ex.exerciseId;
+  if (currentLang === 'ar' && id && EXERCISE_NAMES_AR[id]) return EXERCISE_NAMES_AR[id];
+  return ex.name || fallback || id || '';
+}
+
+export function localizeEquipment(equipment) {
+  if (!equipment) return '';
+  if (currentLang === 'ar' && EQUIPMENT_AR[equipment]) return EQUIPMENT_AR[equipment];
+  return equipment;
+}
+
+/** YouTube search URL for an exercise form video (opens externally). */
+export function exerciseVideoUrl(ex) {
+  const query = `${ex?.name || ''} exercise form`.trim();
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 }

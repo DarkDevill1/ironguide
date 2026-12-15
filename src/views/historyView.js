@@ -7,7 +7,7 @@ import { store } from '../state/store.js';
 import { getWorkoutStats, formatSetCompact, computeAllWorkoutsPRMap } from '../services/analytics.js';
 import { buildWorkoutSummaryText } from '../services/backup.js';
 import { formatDateFull, formatDurationHuman, formatVolume, toDateKey } from '../services/units.js';
-import { t, getWeekdays, getLanguage } from '../services/i18n.js';
+import { t, getWeekdays, getLanguage, localizeExerciseName } from '../services/i18n.js';
 import { icon } from '../components/icons.js';
 import { openModal, confirmDialog } from '../components/modal.js';
 import { escapeHtml, showToast } from '../components/toast.js';
@@ -79,7 +79,7 @@ export function renderHistoryView(container, { navigate }) {
           .slice(0, 4)
           .map((e) => {
             const done = (e.sets || []).filter((s) => s.completed).length;
-            const name = store.getExercise(e.exerciseId)?.name || e.name || e.exerciseId;
+            const name = localizeExerciseName(store.getExercise(e.exerciseId), e.name || e.exerciseId);
             return `${done}× ${name}`;
           });
         const extra = Math.max(0, (w.exercises || []).length - 4);
@@ -325,7 +325,7 @@ function openWorkoutDetailModal(workout, prs, { navigate, onChanged }) {
         .join('');
       return `
         <div class="card stack-sm" style="padding:12px;">
-          <div style="font-weight:800;color:var(--accent);">${escapeHtml(meta?.name || ex.name || ex.exerciseId)}</div>
+          <div style="font-weight:800;color:var(--accent);">${escapeHtml(localizeExerciseName(meta, ex.name || ex.exerciseId))}</div>
           ${ex.note ? `<div class="small muted">Note: ${escapeHtml(ex.note)}</div>` : ''}
           <div>${setsHtml}</div>
         </div>
@@ -381,7 +381,7 @@ function openWorkoutDetailModal(workout, prs, { navigate, onChanged }) {
           notes: 'Created from past workout',
           exercises: (workout.exercises || []).map((ex) => ({
             exerciseId: ex.exerciseId,
-            name: store.getExercise(ex.exerciseId)?.name || ex.name || ex.exerciseId,
+            name: localizeExerciseName(store.getExercise(ex.exerciseId), ex.name || ex.exerciseId),
             trackingType: store.getExercise(ex.exerciseId)?.trackingType || ex.trackingType || 'weight_reps',
             sets: Math.max(1, (ex.sets || []).length),
             targetReps: ex.targetReps || '',

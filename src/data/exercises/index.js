@@ -10,6 +10,7 @@ import { CORE_BODYWEIGHT_EXERCISES } from './core_bodyweight.js';
 import { CARDIO_CONDITIONING_EXERCISES } from './cardio_conditioning.js';
 import { STRETCHING_MOBILITY_EXERCISES } from './stretching_mobility.js';
 import { MUSCLE_FILTER_GROUPS, MUSCLE_MAP, CATEGORY_MAP } from '../taxonomy.js';
+import { EXERCISE_NAMES_AR } from './names_ar.js';
 
 export const BUILTIN_EXERCISES = [
   ...CHEST_SHOULDERS_EXERCISES,
@@ -66,6 +67,7 @@ export function filterExercises(
     if (qTokens.length > 0) {
       const haystack = [
         ex.name,
+        EXERCISE_NAMES_AR[ex.id] || '',
         ex.equipment,
         CATEGORY_MAP[ex.category]?.label || ex.category,
         ...(ex.primaryMuscles || []).map((m) => MUSCLE_MAP[m]?.label || m),

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ironguide-v1.7.0';
+const CACHE_VERSION = 'ironguide-v1.8.0';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -23,6 +23,7 @@ const APP_SHELL_ASSETS = [
   './src/data/exercises/core_bodyweight.js',
   './src/data/exercises/cardio_conditioning.js',
   './src/data/exercises/stretching_mobility.js',
+  './src/data/exercises/names_ar.js',
   './src/services/units.js',
   './src/services/analytics.js',
   './src/services/timer.js',

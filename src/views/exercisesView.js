@@ -5,7 +5,7 @@
 import { store } from '../state/store.js';
 import { CATEGORIES, DIFFICULTIES, MUSCLE_FILTER_GROUPS, MUSCLE_MAP } from '../data/taxonomy.js';
 import { filterExercises } from '../data/exercises/index.js';
-import { t, localizeMuscle } from '../services/i18n.js';
+import { t, localizeMuscle, localizeExerciseName, localizeEquipment } from '../services/i18n.js';
 import { icon } from '../components/icons.js';
 import { openExerciseDetail } from '../components/exerciseDetail.js';
 import { openCustomExerciseModal } from '../components/customExerciseModal.js';
@@ -208,12 +208,12 @@ export function renderExercisesView(container) {
             <div class="ex-list-item">
               <button type="button" class="grow" style="text-align:start;" data-open-ex="${escapeHtml(ex.id)}">
                 <div class="ex-list-name">
-                  ${escapeHtml(ex.name)}
+                  ${escapeHtml(localizeExerciseName(ex))}
                   ${ex.isCustom ? `<span class="badge badge-gold">${t('customBtn')}</span>` : ''}
                 </div>
-                <div class="ex-list-meta">${escapeHtml(primaryNames)} · ${escapeHtml(ex.equipment)} · ${escapeHtml(diffLabel)}</div>
+                <div class="ex-list-meta">${escapeHtml(primaryNames)} · ${escapeHtml(localizeEquipment(ex.equipment))} · ${escapeHtml(diffLabel)}</div>
               </button>
-              <button type="button" class="icon-btn" style="color:${isFav ? 'var(--pr-gold)' : 'var(--text-muted)'};" data-fav-ex="${escapeHtml(ex.id)}" aria-pressed="${isFav}" aria-label="${isFav ? `Remove ${escapeHtml(ex.name)} from saved` : `Save ${escapeHtml(ex.name)} to favorites`}">
+              <button type="button" class="icon-btn" style="color:${isFav ? 'var(--pr-gold)' : 'var(--text-muted)'};" data-fav-ex="${escapeHtml(ex.id)}" aria-pressed="${isFav}" aria-label="${isFav ? `Remove ${escapeHtml(localizeExerciseName(ex))} from saved` : `Save ${escapeHtml(localizeExerciseName(ex))} to favorites`}">
                 ${icon('star', { size: 18, filled: isFav })}
               </button>
             </div>

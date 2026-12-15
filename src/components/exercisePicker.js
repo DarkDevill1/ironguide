@@ -11,7 +11,7 @@ import { openExerciseDetail } from './exerciseDetail.js';
 import { openCustomExerciseModal } from './customExerciseModal.js';
 import { icon } from './icons.js';
 import { escapeHtml } from './toast.js';
-import { t, localizeMuscle } from '../services/i18n.js';
+import { t, localizeMuscle, localizeExerciseName, localizeEquipment } from '../services/i18n.js';
 
 export function openExercisePicker({
   title = null,
@@ -142,15 +142,15 @@ export function openExercisePicker({
               return `
                 <div class="ex-list-item" style="${isSel ? 'border-color:var(--accent);background:var(--accent-soft);' : ''}">
                   <button type="button" class="grow" style="text-align:start;" data-pick-id="${escapeHtml(ex.id)}">
-                    <div class="ex-list-name">${escapeHtml(ex.name)} ${ex.isCustom ? `<span class="badge badge-gold">${t('customBtn')}</span>` : ''}</div>
-                    <div class="ex-list-meta">${escapeHtml(primaryNames)} · ${escapeHtml(ex.equipment)} · ${escapeHtml(t(`diff_${ex.difficulty}`))}</div>
+                    <div class="ex-list-name">${escapeHtml(localizeExerciseName(ex))} ${ex.isCustom ? `<span class="badge badge-gold">${t('customBtn')}</span>` : ''}</div>
+                    <div class="ex-list-meta">${escapeHtml(primaryNames)} · ${escapeHtml(localizeEquipment(ex.equipment))} · ${escapeHtml(t(`diff_${ex.difficulty}`))}</div>
                   </button>
-                  <button type="button" class="icon-btn" data-info-id="${escapeHtml(ex.id)}" aria-label="View guide for ${escapeHtml(ex.name)}">
+                  <button type="button" class="icon-btn" data-info-id="${escapeHtml(ex.id)}" aria-label="View guide for ${escapeHtml(localizeExerciseName(ex))}">
                     ${icon('info', { size: 18 })}
                   </button>
                   ${
                     multi
-                      ? `<button type="button" class="set-check-btn ${isSel ? 'checked' : ''}" data-pick-id="${escapeHtml(ex.id)}" aria-pressed="${isSel}" aria-label="${isSel ? `Deselect ${escapeHtml(ex.name)}` : `Select ${escapeHtml(ex.name)}`}">${icon(isSel ? 'check' : 'plus', { size: 17 })}</button>`
+                      ? `<button type="button" class="set-check-btn ${isSel ? 'checked' : ''}" data-pick-id="${escapeHtml(ex.id)}" aria-pressed="${isSel}" aria-label="${isSel ? `Deselect ${escapeHtml(localizeExerciseName(ex))}` : `Select ${escapeHtml(localizeExerciseName(ex))}`}">${icon(isSel ? 'check' : 'plus', { size: 17 })}</button>`
                       : ''
                   }
                 </div>

@@ -39,7 +39,7 @@ import {
   toDateKey,
 } from '../services/units.js';
 import { renderLineChartSVG, renderBarChartSVG } from '../components/charts.js';
-import { t, localizeMuscle, localizeRecoveryGroup } from '../services/i18n.js';
+import { t, localizeMuscle, localizeRecoveryGroup, localizeExerciseName } from '../services/i18n.js';
 import { openModal, confirmDialog } from '../components/modal.js';
 import { openExerciseDetail } from '../components/exerciseDetail.js';
 import { icon } from '../components/icons.js';
@@ -142,7 +142,7 @@ function renderChartsTab(bodyEl, unit) {
           const meta = store.getExercise(ex.exerciseId);
           loggedMap.set(ex.exerciseId, {
             id: ex.exerciseId,
-            name: meta?.name || ex.name || ex.exerciseId,
+            name: localizeExerciseName(meta, ex.name || ex.exerciseId),
             trackingType: meta?.trackingType || ex.trackingType || 'weight_reps',
           });
         }
@@ -243,7 +243,7 @@ function renderChartsTab(bodyEl, unit) {
               ${loggedExercises
                 .map(
                   (e) =>
-                    `<option value="${escapeHtml(e.id)}" ${e.id === progressState.selectedExerciseId ? 'selected' : ''}>${escapeHtml(e.name)}</option>`
+                    `<option value="${escapeHtml(e.id)}" ${e.id === progressState.selectedExerciseId ? 'selected' : ''}>${escapeHtml(localizeExerciseName(e))}</option>`
                 )
                 .join('')}
             </select>
@@ -453,7 +453,7 @@ function renderPRsTab(bodyEl, unit) {
     for (const ex of w.exercises || []) {
       if (!fallbackMap.has(ex.exerciseId)) {
         fallbackMap.set(ex.exerciseId, {
-          name: ex.name || ex.exerciseId,
+          name: localizeExerciseName(ex, ex.exerciseId),
           trackingType: ex.trackingType || 'weight_reps',
         });
       }
@@ -524,7 +524,7 @@ function renderPRsTab(bodyEl, unit) {
         return `
           <div class="card stack-sm">
             <div class="row-between">
-              <button type="button" class="ex-card-title-btn" data-pr-detail="${escapeHtml(r.exerciseId)}">${escapeHtml(r.meta.name)}</button>
+              <button type="button" class="ex-card-title-btn" data-pr-detail="${escapeHtml(r.exerciseId)}">${escapeHtml(localizeExerciseName(r.meta))}</button>
               <span class="badge">${r.totalSessions} session${r.totalSessions === 1 ? '' : 's'}</span>
             </div>
             <div class="pr-grid">${boxes.join('')}</div>
