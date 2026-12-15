@@ -3,6 +3,7 @@
  */
 
 import { EXERCISE_NAMES_AR } from '../data/exercises/names_ar.js';
+import { EXERCISE_GUIDE_AR } from '../data/exercises/guide_ar.js';
 
 let currentLang = 'en';
 
@@ -774,6 +775,21 @@ export function localizeEquipment(equipment) {
   if (!equipment) return '';
   if (currentLang === 'ar' && EQUIPMENT_AR[equipment]) return EQUIPMENT_AR[equipment];
   return equipment;
+}
+
+/**
+ * Guide content (steps/mistakes/safety/beginner tip) in current language.
+ * Arabic built-ins come from guide_ar.js; custom exercises and any missing
+ * entry fall back to the exercise's own (English) fields.
+ */
+export function localizeGuide(ex) {
+  const ar = currentLang === 'ar' && ex?.id ? EXERCISE_GUIDE_AR[ex.id] : null;
+  return {
+    steps: ar?.steps?.length ? ar.steps : ex?.steps || [],
+    commonMistakes: ar?.commonMistakes?.length ? ar.commonMistakes : ex?.commonMistakes || [],
+    safetyTips: ar?.safetyTips?.length ? ar.safetyTips : ex?.safetyTips || [],
+    beginnerTip: ar?.beginnerTip || ex?.beginnerTip || '',
+  };
 }
 
 /** YouTube search URL for an exercise form video (opens externally). */

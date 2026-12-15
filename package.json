@@ -1,6 +1,6 @@
 {
   "name": "ironguide",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "IronGuide \u2014 offline-first gym tracker PWA with 347 guided exercises, rest timer, routines, charts, PRs, and beginner mode. Vanilla HTML/CSS/JS, zero dependencies.",
   "private": true,
   "type": "module",

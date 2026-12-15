@@ -54,6 +54,24 @@ a {
   transform: scaleX(-1);
 }
 
+/* Arabic: letter-spacing breaks letter joining/shaping and uppercase is
+   meaningless; taller line-height prevents dot/diacritic clipping. */
+[dir="rtl"] body {
+  line-height: 1.65;
+}
+[dir="rtl"] .header-title,
+[dir="rtl"] .section-title,
+[dir="rtl"] .field-label,
+[dir="rtl"] .modal-title,
+[dir="rtl"] .ex-list-name,
+[dir="rtl"] .ex-card-title-btn,
+[dir="rtl"] .workout-metric-label,
+[dir="rtl"] .set-header,
+[dir="rtl"] .badge {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 [dir="rtl"] .mono,
 [dir="rtl"] .rest-timer-clock,
 [dir="rtl"] .stat-value {
@@ -131,6 +149,7 @@ a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  padding-inline: 2px;
 }
 
 .header-subtitle {
@@ -618,6 +637,15 @@ a {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 800;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: break-word;
+  padding-inline: 2px;
+  line-height: 1.5;
+}
+.modal-header .icon-btn {
+  flex-shrink: 0;
 }
 .modal-body {
   padding: var(--space-4);

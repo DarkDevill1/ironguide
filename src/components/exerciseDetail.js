@@ -21,7 +21,7 @@ import {
 import { openModal, confirmDialog } from './modal.js';
 import { renderLineChartSVG } from './charts.js';
 import { icon } from './icons.js';
-import { t, localizeMuscle, localizeExerciseName, localizeEquipment, exerciseVideoUrl } from '../services/i18n.js';
+import { t, localizeMuscle, localizeExerciseName, localizeEquipment, exerciseVideoUrl, localizeGuide } from '../services/i18n.js';
 import { escapeHtml, showToast } from './toast.js';
 import { openCustomExerciseModal } from './customExerciseModal.js';
 
@@ -70,8 +70,9 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
     `;
 
     if (activeTab === 'guide') {
-      const stepsHtml = (ex.steps || []).length
-        ? `<ol class="step-list">${ex.steps
+      const guide = localizeGuide(ex);
+      const stepsHtml = guide.steps.length
+        ? `<ol class="step-list">${guide.steps
             .map(
               (s, i) =>
                 `<li class="step-item"><span class="step-num">${i + 1}</span><span>${escapeHtml(s)}</span></li>`
@@ -79,23 +80,23 @@ export function openExerciseDetail(exerciseId, { onSwap = null, onAdd = null } =
             .join('')}</ol>`
         : '<p class="muted small">No step-by-step instructions added yet.</p>';
 
-      const mistakesHtml = (ex.commonMistakes || []).length
+      const mistakesHtml = guide.commonMistakes.length
         ? `<div class="callout callout-warn">
             <strong>${t('commonMistakes')}</strong>
-            <ul>${ex.commonMistakes.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
+            <ul>${guide.commonMistakes.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
           </div>`
         : '';
 
-      const safetyHtml = (ex.safetyTips || []).length
+      const safetyHtml = guide.safetyTips.length
         ? `<div class="callout callout-safe">
             <strong>${t('safetyTips')}</strong>
-            <ul>${ex.safetyTips.map((tItem) => `<li>${escapeHtml(tItem)}</li>`).join('')}</ul>
+            <ul>${guide.safetyTips.map((tItem) => `<li>${escapeHtml(tItem)}</li>`).join('')}</ul>
           </div>`
         : '';
 
-      const beginnerHtml = ex.beginnerTip
+      const beginnerHtml = guide.beginnerTip
         ? `<div class="callout callout-info">
-            <strong>${t('firstTimeTip')}:</strong> ${escapeHtml(ex.beginnerTip)}
+            <strong>${t('firstTimeTip')}:</strong> ${escapeHtml(guide.beginnerTip)}
           </div>`
         : '';
 
